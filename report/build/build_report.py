@@ -258,7 +258,7 @@ def evidence(name, cap, text=None, max_lines=None, title="Terminal", width=CONTE
 def postman(file, label, what):
     path = SHOTS / file
     if path.exists():
-        image(path, cap=f"Postman: {label}")
+        image(path, cap=f"Postman: {label} (screenshot of the Postman desktop app)")
         return
     t = doc.add_table(rows=1, cols=1)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -335,7 +335,7 @@ para("DeskFlow is the backend of a Software-as-a-Service help desk. Many compani
      "Apache Kafka 3.9 for domain events consumed by two separate services. Everything runs with Docker Compose.")
 para("All evidence in this report is real output from this project. Terminal output was captured to text files "
      "(kept in `report/evidence/`) and rendered as images; the socket demonstration was screenshotted with "
-     "Playwright from the real test page. Postman screenshots were taken manually in Postman.")
+     "Playwright from the real test page. Postman screenshots were taken in the Postman desktop app against the running stack.")
 bullets([
     "**Stack (pinned exactly):** express 5.3.0, mongoose 9.13.6, zod 4.6.7, socket.io 4.8.4, jsonwebtoken 9.0.3, "
     "bcrypt 6.0.0, redis (node-redis) 6.4.0, kafkajs 2.2.4, pino 10.4.0; images node:22.12.0, mongo:7.0.16, "
