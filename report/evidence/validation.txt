@@ -1,0 +1,71 @@
+$ curl -si -X POST http://localhost:3000/api/v1/tickets -H 'Authorization: Bearer <Acme customer token>' -d '{"title":"x","priority":"urgent","tenantId":"<globex id>"}'
+HTTP/1.1 400 Bad Request
+X-Request-Id: 71dae65b-5e7b-497e-b783-9024890850c3
+Content-Type: application/json; charset=utf-8
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Request validation failed",
+    "details": [
+      {
+        "field": "body.title",
+        "message": "Too small: expected string to have >=3 characters"
+      },
+      {
+        "field": "body.description",
+        "message": "Invalid input: expected string, received undefined"
+      },
+      {
+        "field": "body.priority",
+        "message": "Invalid option: expected one of \"low\"|\"medium\"|\"high\""
+      },
+      {
+        "field": "body",
+        "message": "Unrecognized key: \"tenantId\""
+      }
+    ],
+    "requestId": "71dae65b-5e7b-497e-b783-9024890850c3"
+  }
+}
+
+$ curl -si -X POST http://localhost:3000/api/v1/tickets -H 'Authorization: Bearer <token>' -d '{"title": broken'
+HTTP/1.1 400 Bad Request
+X-Request-Id: cef41b74-7af0-4f5d-af3b-873767f693f3
+Content-Type: application/json; charset=utf-8
+{
+  "error": {
+    "code": "INVALID_JSON",
+    "message": "Request body is not valid JSON",
+    "requestId": "cef41b74-7af0-4f5d-af3b-873767f693f3"
+  }
+}
+
+$ curl -si http://localhost:3000/api/v1/does-not-exist -H 'Authorization: Bearer <token>'
+HTTP/1.1 404 Not Found
+X-Request-Id: be051b3e-6154-4896-ae53-aa4093a7198a
+Content-Type: application/json; charset=utf-8
+{
+  "error": {
+    "code": "ROUTE_NOT_FOUND",
+    "message": "Route GET /api/v1/does-not-exist not found",
+    "requestId": "be051b3e-6154-4896-ae53-aa4093a7198a"
+  }
+}
+
+$ curl -si -X PATCH http://localhost:3000/api/v1/tickets/<open ticket>/status -H 'Authorization: Bearer <Acme agent token>' -d '{"status":"closed"}'
+HTTP/1.1 409 Conflict
+X-Request-Id: 3a91430d-a684-4a79-a5ab-90329063ccf5
+Content-Type: application/json; charset=utf-8
+{
+  "error": {
+    "code": "INVALID_STATUS_TRANSITION",
+    "message": "Cannot change status from open to closed",
+    "details": [
+      {
+        "field": "body.status",
+        "message": "Allowed next status from open: in_progress. Workflow: open -> in_progress -> resolved -> closed"
+      }
+    ],
+    "requestId": "3a91430d-a684-4a79-a5ab-90329063ccf5"
+  }
+}

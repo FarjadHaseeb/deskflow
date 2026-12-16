@@ -1,0 +1,2 @@
+{"level":30,"time":"2026-12-16T16:56:32.055Z","service":"audit-service","eventId":"b46ad057-f28b-48ad-aca9-951ca68f2db0","type":"ticket.created","tenantId":"6b22c105e401284308130a9d","partition":0,"msg":"Audit log stored"}
+{"level":30,"time":"2026-12-16T16:56:32.363Z","service":"audit-service","eventId":"314145dc-4035-4f05-a2e7-db68809abfa6","type":"ticket.status_changed","tenantId":"6b22c105e401284308130a9d","partition":0,"msg":"Audit log stored"}

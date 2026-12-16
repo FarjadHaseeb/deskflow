@@ -1,0 +1,57 @@
+DeskFlow acceptance demo against http://localhost:3000 (2026-12-16T16:54:21.380Z)
+Sockets connected: Acme customer, Acme agent, Globex agent
+
+PASS  1. Customer creates ticket: Acme agent receives ticket:created < 1 s, Globex agent receives nothing
+      POST /tickets -> 201, ticket #11 id=6b22c23ea0e2f14b89136728
+      Acme agent got ticket:created 22 ms after the POST was sent
+      Globex agent ticket/comment events: 0
+
+PASS  2. Agent changes status: customer gets ticket:updated, one email logged, resent event logs no second email
+      PATCH /tickets/:id/status open->in_progress -> 200
+      Customer got ticket:updated: yes (status=in_progress)
+      eventId 35fe6829-ba2a-4f12-8127-414c3d7a1239
+      Emails logged before resend: 1; after resending the same event: 1
+      notification-service: "Duplicate event ignored, notification already handled"
+      Audit log copies of this eventId: 1
+      Socket join check: customer join ok=true, Globex agent join -> NOT_FOUND
+
+PASS  3. GET /tickets shows X-Cache MISS, then HIT, then MISS after an update
+      GET /api/v1/tickets?priority=high&limit=5 -> 200 X-Cache: MISS (17 ms)
+      GET /api/v1/tickets?priority=high&limit=5 -> 200 X-Cache: HIT (8 ms)
+      PATCH /tickets/:id (title) -> 200
+      GET /api/v1/tickets?priority=high&limit=5 -> 200 X-Cache: MISS (13 ms)
+
+PASS  4. Globex admin requesting an Acme ticket id gets 404
+      GET    /tickets/6b22c23ea0e2f14b89136728 -> 404 {"error":{"code":"NOT_FOUND","message":"Ticket not found","requestId":"4176666c-cf7d-4e00-a90b-2dbfc740230f"}}
+      PATCH  /tickets/6b22c23ea0e2f14b89136728 -> 404
+      DELETE /tickets/6b22c23ea0e2f14b89136728 -> 404
+
+PASS  5. A sixth login attempt within a minute gets 429
+      attempt 1: 401
+      attempt 2: 401
+      attempt 3: 401
+      attempt 4: 401
+      attempt 5: 401
+      attempt 6: 429 Retry-After: 60
+      body: {"error":{"code":"TOO_MANY_REQUESTS","message":"Too many login attempts. Try again in 60 seconds.","requestId":"e23d8e1a-00fe-4145-b67e-ecc97a83629e"}}
+
+PASS  6. With Redis stopped the API still returns 200 and /health/ready shows degraded
+      docker compose stop redis
+      GET /api/v1/tickets -> 200 in 12 ms, X-Cache: BYPASS
+      GET /health/ready -> 200 {"status":"degraded","checks":{"mongo":{"status":"up"},"redis":{"status":"down","error":"Redis not ready"},"kafka":{"status":"up"}},"timestamp":"2026-12-16T16:54:33.700Z"}
+      docker compose start redis -> ready again: true
+
+PASS  7. With FAIL_NOTIFY=true a failed event ends up in ticket.events.dlq
+      FAIL_NOTIFY=true docker compose up -d notification-service
+      PATCH status in_progress->resolved -> 200, eventId dd560dcb-e79a-4ddb-b8b2-c968e76de201
+      Failed attempts logged: 4 (1 try + 3 retries)
+      DLQ message (partition 0, offset 1):
+      {"eventId":"dd560dcb-e79a-4ddb-b8b2-c968e76de201","type":"ticket.status_changed","tenantId":"6b22c105e401284308130a9d","ticketId":"6b22c23ea0e2f14b89136728","occurredAt":"2026-12-16T16:54:59.380Z","payload":{"number":11,"title":"Demo: VPN not connecting (updated)","from":"in_progress","to":"resolved","customerId":"6b22c105e401284308130aa1","changedBy":"6b22c105e401284308130a9f"},"failure":{"error":"Forced failure (FAIL_NOTIFY=true)","attempts":4,"failedAt":"2026-12-16T16:55:02.972Z","service":"notification-service"}}
+      notification-service restarted with FAIL_NOTIFY=false
+
+PASS  8. Extra: after an API restart the client reconnects, rejoins its ticket room and gets a fresh snapshot by ack
+      docker compose restart api
+      sync ack after reconnect: ok=true, tickets=8, rejoined open tickets=1, status in snapshot=resolved
+      POST comment after restart -> 201; customer received comment:added: true
+
+8/8 steps passed

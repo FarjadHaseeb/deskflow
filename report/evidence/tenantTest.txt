@@ -1,0 +1,30 @@
+DeskFlow tenant isolation test (tenant A = Acme, tenant B = Globex)
+
+Acme ticket 6b22c110ea968296c2f8fc17 (#6), Acme agent 6b22c105e401284308130a9f
+
+1) API level - Globex admin uses Acme ids
+  PASS  GET    /tickets/:acmeId           -> 404  -> 404 NOT_FOUND
+  PASS  PATCH  /tickets/:acmeId           -> 404  -> 404
+  PASS  PATCH  /tickets/:acmeId/status    -> 404  -> 404
+  PASS  DELETE /tickets/:acmeId           -> 404  -> 404
+  PASS  GET    /tickets/:acmeId/comments  -> 404  -> 404
+  PASS  POST   /tickets/:acmeId/comments  -> 404  -> 404
+  PASS  GET    /users/:acmeUserId         -> 404  -> 404
+  PASS  PATCH  /users/:acmeUserId         -> 404  -> 404
+  PASS  DELETE /users/:acmeUserId         -> 404  -> 404
+  PASS  GET /tickets (Globex) contains only Globex tickets  -> 5 tickets, none from Acme
+  PASS  GET /audit (Globex) contains no Acme events  -> 0 events
+  PASS  POST /tickets with tenantId in body is rejected (400)  -> Unrecognized key: "tenantId"
+  PASS  Assigning an Acme agent to a Globex ticket fails (400)  -> INVALID_ASSIGNEE
+  PASS  Acme admin can still read its own ticket (200)  -> 200
+
+2) Database level - the tenant plugin
+  PASS  Query with NO tenant context throws  -> Tenant context missing for Ticket query (refusing to run unscoped)
+  PASS  findById(acmeId) inside Globex context returns null
+  PASS  updateOne(acmeId) inside Globex context matches 0  -> matched 0
+  PASS  deleteOne(acmeId) inside Globex context deletes 0  -> deleted 0
+  PASS  aggregate inside Globex context only sees Globex  -> [{"_id":"6b22c105e401284308130aa8","n":5}]
+  PASS  Ticket #1 exists in both tenants (number unique per tenant only)
+  PASS  Same ticket number twice in one tenant is rejected (E11000)  -> error code 11000
+
+21 passed, 0 failed

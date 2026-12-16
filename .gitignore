@@ -4,3 +4,4 @@ node_modules/
 report/build/__pycache__/
 report/build/.venv/
 newman/
+report/build/generated/

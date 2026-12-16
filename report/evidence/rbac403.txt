@@ -1,0 +1,23 @@
+$ curl -si http://localhost:3000/api/v1/users -H 'Authorization: Bearer <Acme customer token>'
+HTTP/1.1 403 Forbidden
+X-Request-Id: f4ffd889-7680-4b5a-8314-cb75c469df8e
+Content-Type: application/json; charset=utf-8
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "You do not have permission for this action",
+    "requestId": "f4ffd889-7680-4b5a-8314-cb75c469df8e"
+  }
+}
+
+$ curl -si -X PATCH http://localhost:3000/api/v1/tickets/<id>/status -H 'Authorization: Bearer <Acme customer token>' -d '{"status":"closed"}'
+HTTP/1.1 403 Forbidden
+X-Request-Id: fd608609-40d9-47b5-bd9d-8a99c01cef61
+Content-Type: application/json; charset=utf-8
+{
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "You do not have permission for this action",
+    "requestId": "fd608609-40d9-47b5-bd9d-8a99c01cef61"
+  }
+}

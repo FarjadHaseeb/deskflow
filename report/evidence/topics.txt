@@ -1,0 +1,4 @@
+Topic: ticket.events	TopicId: mUujwFWxSIS3vjVkLM8I7A	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: ticket.events	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: ticket.events	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: ticket.events	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 

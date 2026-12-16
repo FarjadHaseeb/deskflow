@@ -1,0 +1,42 @@
+$ curl -si 'http://localhost:3000/api/v1/tickets?status=open&limit=3' -H 'Authorization: Bearer <Acme agent token>'   # request 1
+HTTP/1.1 200 OK
+X-Request-Id: 7e7269b5-1314-4056-b361-ef8e58a0cb54
+X-Cache: MISS
+Content-Type: application/json; charset=utf-8
+{
+  "items": [
+
+$ curl -si 'http://localhost:3000/api/v1/tickets?status=open&limit=3' -H 'Authorization: Bearer <Acme agent token>'   # request 2
+HTTP/1.1 200 OK
+X-Request-Id: b068e5ea-604a-4c9b-85cb-3625bda3cbd5
+X-Cache: HIT
+Content-Type: application/json; charset=utf-8
+{
+  "items": [
+
+$ curl -si -X PATCH http://localhost:3000/api/v1/tickets/6b22c105e401284308130aa5 -d '{"priority":"low"}'   # a write invalidates the cache
+HTTP/1.1 200 OK
+X-Request-Id: c8b3f4a8-842b-4681-ad92-1f5270abbeb7
+
+$ curl -si 'http://localhost:3000/api/v1/tickets?status=open&limit=3' -H 'Authorization: Bearer <Acme agent token>'   # request 3
+HTTP/1.1 200 OK
+X-Request-Id: d8089aef-b767-4685-b65b-ac01b40981ee
+X-Cache: MISS
+Content-Type: application/json; charset=utf-8
+{
+  "items": [
+
+$ curl -si http://localhost:3000/api/v1/stats -H 'Authorization: Bearer <Acme agent token>'
+HTTP/1.1 200 OK
+X-Request-Id: 7bae108d-5503-4192-9d92-56d6b514fac9
+X-Cache: MISS
+Content-Type: application/json; charset=utf-8
+{
+  "byStatus": {
+    "open": 2,
+    "in_progress": 4,
+    "resolved": 3,
+    "closed": 1
+  },
+  "total": 10
+}

@@ -1,0 +1,28 @@
+$ curl -si -X POST http://localhost:3000/api/v1/tenants -H "Content-Type: application/json" -d '{"companyName":"Initech","slug":"initech","adminName":"Ina Admin","email":"ina@initech.test","password":"Password123!"}'
+HTTP/1.1 201 Created
+X-Request-Id: 2ec289fe-af71-41b1-a76f-ee9d2bb37c70
+Content-Type: application/json; charset=utf-8
+{
+  "tenant": {
+    "name": "Initech",
+    "slug": "initech",
+    "_id": "6b22c29d0bf9030cf525d2f9",
+    "createdAt": "2026-12-16T16:55:57.035Z",
+    "updatedAt": "2026-12-16T16:55:57.035Z",
+    "__v": 0
+  },
+  "user": {
+    "name": "Ina Admin",
+    "email": "ina@initech.test",
+    "role": "admin",
+    "_id": "6b22c29d0bf9030cf525d2fa",
+    "tenantId": "6b22c29d0bf9030cf525d2f9",
+    "createdAt": "2026-12-16T16:55:57.151Z",
+    "updatedAt": "2026-12-16T16:55:57.151Z"
+  },
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpX…(truncated)",
+  "refreshToken": "4ef00d41cd04a6d1d1b61b578cece3ad…(truncated)",
+  "tokenType": "Bearer",
+  "expiresIn": "15m"
+}
+

@@ -1,0 +1,346 @@
+newman
+
+DeskFlow API (AWT Lab 3)
+
+□ 0. Health
+└ Liveness
+  GET http://localhost:3000/health/live [200 OK, 299B, 80ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  status ok
+
+└ Readiness
+  GET http://localhost:3000/health/ready [200 OK, 402B, 26ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  ok or degraded
+
+□ 1. Auth and tenants
+└ Register company (tenant + first admin)
+  POST http://localhost:3000/api/v1/tenants [201 Created, 1.1kB, 191ms]
+  √  Correlation id header present
+  √  Status is 201
+  √  Admin user created
+  √  Tokens returned
+  √  Password hash not returned
+
+└ Register duplicate slug -> 409
+  POST http://localhost:3000/api/v1/tenants [409 Conflict, 415B, 13ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 409
+  √  Error code is CONFLICT
+
+└ Register invalid body -> 400 validation error
+  POST http://localhost:3000/api/v1/tenants [400 Bad Request, 717B, 9ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 400
+  √  Error code is VALIDATION_ERROR
+  √  details list every bad field
+
+└ Login Acme admin
+  POST http://localhost:3000/api/v1/auth/login [200 OK, 1.06kB, 184ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  Access + refresh token
+
+└ Login Acme agent
+  POST http://localhost:3000/api/v1/auth/login [200 OK, 1.07kB, 171ms]
+  √  Correlation id header present
+  √  Status is 200
+
+└ Login Acme customer
+  POST http://localhost:3000/api/v1/auth/login [200 OK, 1.08kB, 176ms]
+  √  Correlation id header present
+  √  Status is 200
+
+└ Login Globex admin
+  POST http://localhost:3000/api/v1/auth/login [200 OK, 1.06kB, 131ms]
+  √  Correlation id header present
+  √  Status is 200
+
+└ Login wrong password -> 401
+  POST http://localhost:3000/api/v1/auth/login [401 Unauthorized, 460B, 104ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 401
+  √  Error code is INVALID_CREDENTIALS
+
+└ Refresh token (rotates)
+  POST http://localhost:3000/api/v1/auth/refresh [200 OK, 706B, 20ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  New refresh token differs from old one
+
+└ Reuse old refresh token -> 401
+  POST http://localhost:3000/api/v1/auth/refresh [401 Unauthorized, 423B, 16ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 401
+  √  Error code is TOKEN_REUSED
+
+└ Who am I
+  GET http://localhost:3000/api/v1/auth/me [200 OK, 380B, 9ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  tenant comes from token
+
+└ Get my tenant
+  GET http://localhost:3000/api/v1/tenants/me [200 OK, 425B, 10ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  is Acme
+
+□ 2. Users (RBAC)
+└ List users (admin)
+  GET http://localhost:3000/api/v1/users?limit=20 [200 OK, 1.86kB, 12ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  has users
+
+└ List users as customer -> 403
+  GET http://localhost:3000/api/v1/users [403 Forbidden, 408B, 6ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 403
+  √  Error code is FORBIDDEN
+
+└ Create agent (admin)
+  POST http://localhost:3000/api/v1/users [201 Created, 491B, 95ms]
+  √  Correlation id header present
+  √  Status is 201
+  √  role agent
+
+└ Create user as agent -> 403
+  POST http://localhost:3000/api/v1/users [403 Forbidden, 408B, 9ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 403
+  √  Error code is FORBIDDEN
+
+└ Create user invalid -> 400
+  POST http://localhost:3000/api/v1/users [400 Bad Request, 730B, 7ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 400
+  √  Error code is VALIDATION_ERROR
+
+□ 3. Tickets and comments
+└ Create ticket (customer)
+  POST http://localhost:3000/api/v1/tickets [201 Created, 605B, 17ms]
+  √  Correlation id header present
+  √  Status is 201
+  √  starts open with a number
+
+└ Create ticket invalid -> 400
+  POST http://localhost:3000/api/v1/tickets [400 Bad Request, 688B, 8ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 400
+  √  Error code is VALIDATION_ERROR
+
+└ Create ticket with tenantId in body -> 400
+  POST http://localhost:3000/api/v1/tickets [400 Bad Request, 472B, 8ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 400
+  √  Error code is VALIDATION_ERROR
+
+└ List tickets (1st) -> X-Cache MISS
+  GET http://localhost:3000/api/v1/tickets?status=open&limit=5 [200 OK, 1.37kB, 15ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  X-Cache MISS
+
+└ List tickets (2nd) -> X-Cache HIT
+  GET http://localhost:3000/api/v1/tickets?status=open&limit=5 [200 OK, 1.37kB, 9ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  X-Cache HIT
+
+└ Filter + pagination
+  GET http://localhost:3000/api/v1/tickets?priority=high&page=1&limit=2 [200 OK, 1.02kB, 15ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  page 1 of size 2
+  √  only high priority
+
+└ Customer sees only own tickets
+  GET http://localhost:3000/api/v1/tickets?limit=50 [200 OK, 2.88kB, 16ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  all created by me
+
+└ Get ticket (customer, own)
+  GET http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721 [200 OK, 600B, 12ms]
+  √  Correlation id header present
+  √  Status is 200
+
+└ Customer changes status -> 403
+  PATCH http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721/status [403 Forbidden, 408B, 9ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 403
+  √  Error code is FORBIDDEN
+
+└ Invalid transition open -> closed -> 409
+  PATCH http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721/status [409 Conflict, 566B, 12ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 409
+  √  Error code is INVALID_STATUS_TRANSITION
+
+└ Change status open -> in_progress
+  PATCH http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721/status [200 OK, 607B, 17ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  now in_progress
+
+└ List tickets after update -> X-Cache MISS
+  GET http://localhost:3000/api/v1/tickets?status=open&limit=5 [200 OK, 1.03kB, 17ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  X-Cache MISS (invalidated)
+
+└ Assign ticket to agent
+  PATCH http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721 [200 OK, 631B, 23ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  assigned
+
+└ Filter by assignee
+  GET http://localhost:3000/api/v1/tickets?assignee=6b22c105e401284308130a9f [200 OK, 2.2kB, 16ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  all assigned to agent
+
+└ Add comment (customer)
+  POST http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721/comments [201 Created, 547B, 20ms]
+  √  Correlation id header present
+  √  Status is 201
+
+└ List comments
+  GET http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721/comments [200 OK, 544B, 18ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  has comment
+
+└ Stats (agent)
+  GET http://localhost:3000/api/v1/stats [200 OK, 352B, 18ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  counts per status
+  √  X-Cache header present
+
+└ Stats as customer -> 403
+  GET http://localhost:3000/api/v1/stats [403 Forbidden, 408B, 9ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 403
+  √  Error code is FORBIDDEN
+
+□ 4. Audit
+└ Audit log (admin)
+  GET http://localhost:3000/api/v1/audit?page=1&limit=5 [200 OK, 2.83kB, 17ms]
+  √  Correlation id header present
+  √  Status is 200
+  √  paginated list
+  √  events have the required fields
+
+└ Audit log as agent -> 403
+  GET http://localhost:3000/api/v1/audit [403 Forbidden, 408B, 11ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 403
+  √  Error code is FORBIDDEN
+
+□ 5. Tenant isolation
+└ Globex admin reads Acme ticket -> 404
+  GET http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721 [404 Not Found, 382B, 16ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 404
+  √  Error code is NOT_FOUND
+
+└ Globex admin updates Acme ticket -> 404
+  PATCH http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721 [404 Not Found, 382B, 12ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 404
+  √  Error code is NOT_FOUND
+
+└ Globex admin deletes Acme ticket -> 404
+  DELETE http://localhost:3000/api/v1/tickets/6b22c22ea0e2f14b89136721 [404 Not Found, 382B, 13ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 404
+  √  Error code is NOT_FOUND
+
+□ 6. Error format
+└ Unknown route -> 404
+  GET http://localhost:3000/api/v1/does-not-exist [404 Not Found, 414B, 12ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 404
+  √  Error code is ROUTE_NOT_FOUND
+
+└ Malformed JSON -> 400
+  POST http://localhost:3000/api/v1/tickets [400 Bad Request, 401B, 8ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 400
+  √  Error code is INVALID_JSON
+
+└ No token -> 401
+  GET http://localhost:3000/api/v1/tickets [401 Unauthorized, 395B, 7ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 401
+  √  Error code is UNAUTHORIZED
+
+└ Invalid id -> 400
+  GET http://localhost:3000/api/v1/tickets/123 [400 Bad Request, 465B, 9ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 400
+  √  Error code is VALIDATION_ERROR
+
+└ Login rate limit (send 6 times within a minute for 429)
+  POST http://localhost:3000/api/v1/auth/login [401 Unauthorized, 460B, 17ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  401 until the 6th attempt, then 429
+
+□ 7. Logout
+└ Logout (agent)
+  POST http://localhost:3000/api/v1/auth/logout [204 No Content, 163B, 16ms]
+  √  Correlation id header present
+  √  Status is 204
+
+└ Refresh after logout -> 401
+  POST http://localhost:3000/api/v1/auth/refresh [401 Unauthorized, 428B, 17ms]
+  √  Error uses the standard format
+  √  Correlation id header present
+  √  Status is 401
+  √  Error code is INVALID_REFRESH_TOKEN
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                49 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                98 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               168 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 7.9s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 23.4kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 34ms [min: 6ms, max: 191ms, s.d.: 50ms] │
+└────────────────────────────────────────────────────────────────┘

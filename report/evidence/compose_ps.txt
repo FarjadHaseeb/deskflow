@@ -1,0 +1,9 @@
+$ docker compose ps -a   (IPv6 duplicates of the port list removed for width)
+SERVICE                IMAGE                STATUS                     PORTS
+api                    deskflow-app:1.0.0   Up 7 minutes               0.0.0.0:3000->3000/tcp
+audit-service          deskflow-app:1.0.0   Up 13 minutes              
+kafka                  apache/kafka:3.9.0   Up 14 minutes (healthy)    0.0.0.0:9094->9094/tcp
+kafka-init             apache/kafka:3.9.0   Exited (0) 7 minutes ago   
+mongo                  mongo:7.0.16         Up 14 minutes (healthy)    0.0.0.0:27018->27017/tcp
+notification-service   deskflow-app:1.0.0   Up 7 minutes               
+redis                  redis:7.4.2          Up 5 minutes (healthy)     0.0.0.0:6379->6379/tcp

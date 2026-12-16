@@ -1,0 +1,11 @@
+$ curl -si http://localhost:3000/api/v1/tickets/6b22c105e401284308130aa5 -H 'Authorization: Bearer <Globex admin token>'   # an Acme ticket id
+HTTP/1.1 404 Not Found
+X-Request-Id: f5f61514-a922-4a2d-98eb-e8dbcc8b3887
+Content-Type: application/json; charset=utf-8
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "Ticket not found",
+    "requestId": "f5f61514-a922-4a2d-98eb-e8dbcc8b3887"
+  }
+}

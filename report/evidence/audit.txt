@@ -1,0 +1,70 @@
+$ curl -si 'http://localhost:3000/api/v1/audit?limit=3' -H 'Authorization: Bearer <Acme admin token>'
+HTTP/1.1 200 OK
+X-Request-Id: 9282af7d-e20b-4a83-9068-6098f1c86808
+Content-Type: application/json; charset=utf-8
+{
+  "items": [
+    {
+      "_id": "6b22c2835381ab09b6262fd7",
+      "eventId": "7fad6246-b70d-4482-bf57-738ec3acaf90",
+      "tenantId": "6b22c105e401284308130a9d",
+      "__v": 0,
+      "createdAt": "2026-12-16T16:55:31.117Z",
+      "occurredAt": "2026-12-16T16:55:31.071Z",
+      "payload": {
+        "commentId": "6b22c2830bf9030cf525d2f8",
+        "number": 11,
+        "title": "Demo: VPN not connecting (updated)",
+        "authorId": "6b22c105e401284308130a9f",
+        "authorName": "Acme Agent One",
+        "body": "We are on it - after restart",
+        "customerId": "6b22c105e401284308130aa1"
+      },
+      "ticketId": "6b22c23ea0e2f14b89136728",
+      "type": "comment.added",
+      "updatedAt": "2026-12-16T16:55:31.117Z"
+    },
+    {
+      "_id": "6b22c2635381ab09b6262f63",
+      "eventId": "dd560dcb-e79a-4ddb-b8b2-c968e76de201",
+      "tenantId": "6b22c105e401284308130a9d",
+      "__v": 0,
+      "createdAt": "2026-12-16T16:54:59.390Z",
+      "occurredAt": "2026-12-16T16:54:59.380Z",
+      "payload": {
+        "number": 11,
+        "title": "Demo: VPN not connecting (updated)",
+        "from": "in_progress",
+        "to": "resolved",
+        "customerId": "6b22c105e401284308130aa1",
+        "changedBy": "6b22c105e401284308130a9f"
+      },
+      "ticketId": "6b22c23ea0e2f14b89136728",
+      "type": "ticket.status_changed",
+      "updatedAt": "2026-12-16T16:54:59.390Z"
+    },
+    {
+      "_id": "6b22c23f5381ab09b6262ef2",
+      "eventId": "35fe6829-ba2a-4f12-8127-414c3d7a1239",
+      "tenantId": "6b22c105e401284308130a9d",
+      "__v": 0,
+      "createdAt": "2026-12-16T16:54:23.262Z",
+      "occurredAt": "2026-12-16T16:54:23.251Z",
+      "payload": {
+        "number": 11,
+        "title": "Demo: VPN not connecting",
+        "from": "open",
+        "to": "in_progress",
+        "customerId": "6b22c105e401284308130aa1",
+        "changedBy": "6b22c105e401284308130a9f"
+      },
+      "ticketId": "6b22c23ea0e2f14b89136728",
+      "type": "ticket.status_changed",
+      "updatedAt": "2026-12-16T16:54:31.075Z"
+    }
+  ],
+  "page": 1,
+  "limit": 3,
+  "total": 18,
+  "pages": 6
+}

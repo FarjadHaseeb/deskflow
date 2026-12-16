@@ -1,0 +1,35 @@
+$ docker compose stop redis
+ Container deskflow-redis-1  Stopping
+ Container deskflow-redis-1  Stopped
+
+$ curl -si http://localhost:3000/api/v1/tickets?limit=2 -H 'Authorization: Bearer <Acme agent token>' -w 'time_total=%{time_total}s'
+HTTP/1.1 200 OK
+time_total=0.021328s
+
+$ curl -s http://localhost:3000/health/ready
+{
+  "status": "degraded",
+  "checks": {
+    "mongo": {
+      "status": "up"
+    },
+    "redis": {
+      "status": "down",
+      "error": "Redis not ready"
+    },
+    "kafka": {
+      "status": "up"
+    }
+  },
+  "timestamp": "2026-12-16T16:56:55.351Z"
+}
+
+$ docker compose start redis
+ Container deskflow-redis-1  Starting
+ Container deskflow-redis-1  Started
+
+$ docker compose stop redis   # second run, response headers only
+$ curl -s -D - -o /dev/null 'http://localhost:3000/api/v1/tickets?limit=2' -H 'Authorization: Bearer <Acme agent token>'
+HTTP/1.1 200 OK
+X-Cache: BYPASS
+$ docker compose start redis

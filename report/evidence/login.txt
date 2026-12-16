@@ -1,0 +1,25 @@
+$ curl -si -X POST http://localhost:3000/api/v1/auth/login -H "Content-Type: application/json" -d '{"tenant":"acme","email":"customer1@acme.test","password":"Password123!"}'
+HTTP/1.1 200 OK
+X-Request-Id: a494397d-7bf9-4b6e-9a59-e8d75ddca1c5
+Content-Type: application/json; charset=utf-8
+{
+  "user": {
+    "_id": "6b22c105e401284308130aa1",
+    "name": "Acme Customer One",
+    "email": "customer1@acme.test",
+    "role": "customer",
+    "tenantId": "6b22c105e401284308130a9d",
+    "createdAt": "2026-12-16T16:49:09.429Z",
+    "updatedAt": "2026-12-16T16:49:09.429Z"
+  },
+  "tenant": {
+    "id": "6b22c105e401284308130a9d",
+    "name": "Acme Corporation",
+    "slug": "acme"
+  },
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpX…(truncated)",
+  "refreshToken": "6c46216977d943f1a77a010d1dd339ac…(truncated)",
+  "tokenType": "Bearer",
+  "expiresIn": "15m"
+}
+
