@@ -1,14 +1,17 @@
 $ git log --reverse --pretty=format:'%h %ad %s'
-a9612e4 2026-12-16 21:28 Set up project: Docker Compose stack (MongoDB, Redis, Kafka), config and pino logger
-865edc3 2026-12-16 21:28 Add tenant context (AsyncLocalStorage) and one Mongoose tenant plugin with models
-fe4198f 2026-12-16 21:28 Add registration, login, rotating hashed refresh tokens, logout and one JSON error format
-c6278d8 2026-12-16 21:28 Add users, tickets, comments, stats and audit endpoints with RBAC, ownership and status workflow
-ace8725 2026-12-16 21:28 Add Redis cache with X-Cache header, login rate limit and health endpoints
-f41da43 2026-12-16 21:28 Publish ticket events to Kafka and add notification-service and audit-service consumers
-639e90a 2026-12-16 21:28 Add seed script for Acme and Globex tenants
-82c0ab0 2026-12-16 21:33 Add Socket.IO with JWT handshake, rooms, typing, presence, resync ack and HTML test page
-d28a2d1 2026-12-16 21:33 Add acceptance demo script for the 7 assignment steps plus reconnect check
-2a16dc5 2026-12-16 21:34 Add tenantTest.js proving cross-tenant access returns 404 and unscoped queries fail
-3191d90 2026-12-16 21:36 Add exported Postman collection and environment (passes in Newman)
-8ea852e 2026-12-16 21:46 Add draw.io architecture diagram with PNG and PDF exports
-9ebb749 2026-12-16 21:47 Add README with 5-command setup, API, socket and Kafka reference
+3fff157 2026-12-16 21:28 Set up project: Docker Compose stack (MongoDB, Redis, Kafka), config and pino logger
+5210f95 2026-12-16 21:28 Add tenant context (AsyncLocalStorage) and one Mongoose tenant plugin with models
+502262d 2026-12-16 21:28 Add registration, login, rotating hashed refresh tokens, logout and one JSON error format
+3140776 2026-12-16 21:28 Add users, tickets, comments, stats and audit endpoints with RBAC, ownership and status workflow
+059db15 2026-12-16 21:28 Add Redis cache with X-Cache header, login rate limit and health endpoints
+1373e7e 2026-12-16 21:28 Publish ticket events to Kafka and add notification-service and audit-service consumers
+40b1ab3 2026-12-16 21:28 Add seed script for Acme and Globex tenants
+1b2f998 2026-12-16 21:33 Add Socket.IO with JWT handshake, rooms, typing, presence, resync ack and HTML test page
+4fe912d 2026-12-16 21:33 Add acceptance demo script for the 7 assignment steps plus reconnect check
+e2b955a 2026-12-16 21:34 Add tenantTest.js proving cross-tenant access returns 404 and unscoped queries fail
+1047bd4 2026-12-16 21:36 Add exported Postman collection and environment (passes in Newman)
+c9daab6 2026-12-16 21:46 Add draw.io architecture diagram with PNG and PDF exports
+8a8d9b5 2026-12-16 21:47 Add README with 5-command setup, API, socket and Kafka reference
+888b1a8 2026-12-16 22:06 Add report (DOCX + PDF) with real evidence, viva notes and screenshot checklist
+ac01639 2026-12-16 22:31 Correct student name to Farjad Haseeb
+c87e546 2026-12-16 22:41 Add Postman screenshots and GitHub repository link
