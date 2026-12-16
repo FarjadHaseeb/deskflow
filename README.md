@@ -1,6 +1,6 @@
 # DeskFlow – Multi-Tenant Support-Ticket SaaS Backend
 
-AWT (CSC337) Lab Assignment 3 · Irtaza Rehman · SP24-BCS-029 · BCS-6A
+AWT (CSC337) Lab Assignment 3 · Farjad Haseeb · SP24-BCS-029 · BCS-6A
 
 DeskFlow lets many companies (tenants) manage support tickets on one shared backend.
 It uses Node.js 22, Express 5, MongoDB/Mongoose, Socket.IO 4.8, Redis 7 and Apache Kafka 3.9,

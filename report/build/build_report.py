@@ -29,7 +29,7 @@ SHOTS = REPORT / "screenshots"
 GEN = REPORT / "build" / "generated"
 GEN.mkdir(parents=True, exist_ok=True)
 
-STUDENT = {"name": "Irtaza Rehman", "reg": "SP24-BCS-029", "section": "BCS-6A"}
+STUDENT = {"name": "Farjad Haseeb", "reg": "SP24-BCS-029", "section": "BCS-6A"}
 REPO_URL_FILE = REPORT / "repo_url.txt"  # one line with the GitHub URL, added after pushing
 
 # ---------------------------------------------------------------- helpers
