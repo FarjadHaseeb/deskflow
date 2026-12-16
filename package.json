@@ -1,0 +1,34 @@
+{
+  "name": "deskflow",
+  "version": "1.0.0",
+  "description": "DeskFlow - multi-tenant support-ticket SaaS backend (AWT CSC337 Lab Assignment 3)",
+  "main": "src/server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "notification": "node src/consumers/notificationService.js",
+    "audit": "node src/consumers/auditService.js",
+    "seed": "node scripts/seed.js",
+    "test:tenant": "node scripts/tenantTest.js",
+    "demo": "node scripts/demo.js",
+    "newman": "newman run postman/DeskFlow.postman_collection.json -e postman/DeskFlow.postman_environment.json"
+  },
+  "dependencies": {
+    "bcrypt": "6.0.0",
+    "express": "5.3.0",
+    "jsonwebtoken": "9.0.3",
+    "kafkajs": "2.2.4",
+    "mongoose": "9.13.6",
+    "pino": "10.4.0",
+    "redis": "6.4.0",
+    "socket.io": "4.8.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "socket.io-client": "4.8.4"
+  }
+}

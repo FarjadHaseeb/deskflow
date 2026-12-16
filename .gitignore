@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.log
+report/build/__pycache__/
+report/build/.venv/
+newman/
